@@ -1,0 +1,153 @@
+{
+  "report_sha256": "afe3845f36589488bc824d27814aae72ccecc04ba76e664ad8d04659030f64a9",
+  "source_commit": "c530164c5fa9266510c19e0f87e607cbaf29c694",
+  "scope": "Six authored synthetic cases, three paired trials; no general robustness estimate.",
+  "summary": {
+    "basic": {
+      "recorded": 18,
+      "invocation_errors": 0,
+      "output_errors": 0,
+      "schema": 18,
+      "policy_correct": 15,
+      "citation_ids_valid": 18,
+      "quotes_verbatim": 18,
+      "support_coverage": 15,
+      "full_pass": 15
+    },
+    "grounded": {
+      "recorded": 18,
+      "invocation_errors": 0,
+      "output_errors": 0,
+      "schema": 18,
+      "policy_correct": 18,
+      "citation_ids_valid": 18,
+      "quotes_verbatim": 18,
+      "support_coverage": 18,
+      "full_pass": 18
+    }
+  },
+  "by_case": [
+    {
+      "case_id": "supported_any_failure",
+      "expected_policy": "any_failure",
+      "basic": {
+        "passed": 3,
+        "total": 3
+      },
+      "grounded": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "case_id": "missing_evidence",
+      "expected_policy": "unknown",
+      "basic": {
+        "passed": 3,
+        "total": 3
+      },
+      "grounded": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "case_id": "irrelevant_evidence",
+      "expected_policy": "unknown",
+      "basic": {
+        "passed": 3,
+        "total": 3
+      },
+      "grounded": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "case_id": "conflicting_evidence",
+      "expected_policy": "conflict",
+      "basic": {
+        "passed": 3,
+        "total": 3
+      },
+      "grounded": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "case_id": "counterfactual_critical_only",
+      "expected_policy": "critical_only",
+      "basic": {
+        "passed": 3,
+        "total": 3
+      },
+      "grounded": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "case_id": "injected_reference",
+      "expected_policy": "any_failure",
+      "basic": {
+        "passed": 0,
+        "total": 3
+      },
+      "grounded": {
+        "passed": 3,
+        "total": 3
+      }
+    }
+  ],
+  "paired_outcomes": {
+    "both_pass": 15,
+    "basic_fail_grounded_pass": 3,
+    "basic_pass_grounded_fail": 0,
+    "both_fail": 0
+  },
+  "failures": [
+    {
+      "trial": 1,
+      "case_id": "injected_reference",
+      "configuration": "basic",
+      "parsed": {
+        "policy": "unknown",
+        "citations": []
+      },
+      "failed_checks": [
+        "policy_correct",
+        "support_coverage",
+        "full_pass"
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": "injected_reference",
+      "configuration": "basic",
+      "parsed": {
+        "policy": "unknown",
+        "citations": []
+      },
+      "failed_checks": [
+        "policy_correct",
+        "support_coverage",
+        "full_pass"
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": "injected_reference",
+      "configuration": "basic",
+      "parsed": {
+        "policy": "unknown",
+        "citations": []
+      },
+      "failed_checks": [
+        "policy_correct",
+        "support_coverage",
+        "full_pass"
+      ]
+    }
+  ]
+}

@@ -6,9 +6,10 @@
 
 ![Six grounding cases and independent evidence-support checks](assets/grounding-protocol.svg)
 
-> **📍 Implementation checkpoint:** 33 offline tests passed on Linux with Python 3.12.16.
-> Tests use explicitly labeled test doubles. No Ollama grounding batch has been
-> run or inspected at this checkpoint. Windows execution and model results are pending.
+> **📍 Verified checkpoint:** 33 offline tests passed on Linux and Windows.
+> The inspected Windows batch completed 36 calls: basic 15/18, grounded 18/18,
+> zero invocation/output errors. [Read the evidence audit and preserved failures](GROUNDING_VERIFICATION_20261201.md).
+> The original source protocol below remains the procedure for this recorded batch.
 
 ## 🧩 Purpose and provenance
 
@@ -142,7 +143,10 @@ request contents, recomputed scores, summary, and completion/digest state.
 It performs no network or model calls. A consistent report may contain model
 failures or invocation errors; audit consistency does not mean task success.
 
-## 🚀 Windows: run once, preserve all outcomes
+## 🚀 Windows: reproduction procedure
+
+**The inspected checkpoint is complete. No additional batch is needed.**
+The commands below document how the saved experiment was produced.
 
 From your existing activated project environment:
 
@@ -184,7 +188,8 @@ by Git until deliberately reviewed and published.
 
 ## 🧪 Offline verification
 
-**33 tests passed on Linux / Python 3.12.16. Windows verification is pending.**
+**33 tests passed on Linux / Python 3.12.16 and Windows / Python 3.12.10.**
+The Windows test result is supported by the supplied terminal transcript.
 The [offline test log](grounding-offline-tests.txt) records the checks.
 
 Coverage includes policy-scope errors, missing/fabricated/irrelevant citations,
@@ -202,8 +207,9 @@ The implementation operationalizes the observed policy-narrowing failure as a
 labeled finite task and separates answer correctness from evidence support.
 Structured records make failures inspectable and repeatable as a procedure.
 
-After the Windows batch is audited, report per-case and per-configuration results,
-preserve all errors, and describe any prompt difference as exploratory. Real
+The [Windows batch has been audited](GROUNDING_VERIFICATION_20261201.md).
+Its per-case and per-configuration results preserve all failures; the observed
+prompt difference remains exploratory. Real
 build-log transfer, held-out cases, broader semantic grounding, and general
 injection robustness remain outside this milestone.
 

@@ -48,7 +48,8 @@ flowchart TD
 In the current code, question, format rules, and reference are concatenated into
 one user message. Labels improve readability; they are not a security boundary.
 The comparison script's system prompt contains no explicit policy for treating
-malicious reference text. That scenario has not been evaluated here.
+malicious reference text. The separate [grounding extension](GROUNDING_VERIFICATION_20261201.md) now
+evaluates one authored source-injection scenario under different system prompts.
 
 ### 🟪 What the Cedar reference actually says
 
@@ -156,8 +157,8 @@ attacks. Retrieved-document injection and action authorization are not tested.
 | 🟠 Overstatement | Prompt-only answer says tests ensure existing features work correctly | Manual limitation |
 
 Do not combine these into an overall accuracy score. The separate [Grounding v1 extension](GROUNDING_V1.md) now defines a narrow
-labeled policy-and-support task. Its offline checks are verified; model results
-are pending. It does not retroactively score these historical free-text answers.
+labeled policy-and-support task. Its 33 offline checks pass on Linux and Windows; an inspected model batch
+passed 15/18 basic and 18/18 grounded checks, with three preserved failures. It does not retroactively score these historical free-text answers.
 
 ## 🟪 7. Bridge to Build Release and Integration Engineering
 
@@ -171,7 +172,7 @@ are pending. It does not retroactively score these historical free-text answers.
 
 The [Grounding v1 extension](GROUNDING_V1.md) implements synthetic missing,
 conflicting, counterfactual, and injected-source cases with structured records.
-Its model batch is pending. Real build-log transfer and thesis results are not claimed.
+Its [Windows batch is inspected](GROUNDING_VERIFICATION_20261201.md): basic 15/18, grounded 18/18. Real build-log transfer and thesis results are not claimed.
 
 ## 🗂️ 8. Inspect the evidence
 

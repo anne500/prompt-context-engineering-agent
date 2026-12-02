@@ -1,0 +1,30 @@
+{
+  "consistent": true,
+  "complete": true,
+  "model_identity_stable": true,
+  "transport": "ollama_http",
+  "summary": {
+    "basic": {
+      "recorded": 18,
+      "invocation_errors": 0,
+      "output_errors": 0,
+      "schema": 18,
+      "policy_correct": 15,
+      "citation_ids_valid": 18,
+      "quotes_verbatim": 18,
+      "support_coverage": 15,
+      "full_pass": 15
+    },
+    "grounded": {
+      "recorded": 18,
+      "invocation_errors": 0,
+      "output_errors": 0,
+      "schema": 18,
+      "policy_correct": 18,
+      "citation_ids_valid": 18,
+      "quotes_verbatim": 18,
+      "support_coverage": 18,
+      "full_pass": 18
+    }
+  }
+}
