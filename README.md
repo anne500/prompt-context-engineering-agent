@@ -10,7 +10,7 @@ Compare how prompt instructions and supplied context affect a local model’s re
 
 ## 🧭 Explore the project
 
-[🟦 Base tutorial](#base-tutorial) · [🧩 Contributions](#contributions) · [🗺️ Roadmap](#learning-and-extension-roadmap) · [🏗️ Architecture](#architecture) · [🚀 Setup](#run-on-windows-powershell) · [🧪 Results & verification](#observed-results) · [🗂️ Evidence & guides](#evidence-files) · [🟪 Thesis connection](#thesis-connection) · [🎨 Visual standard](VISUAL_STYLE.md)
+[🟦 Base tutorial](#base-tutorial) · [🧩 Contributions](#contributions) · [🗺️ Roadmap](#learning-and-extension-roadmap) · [🏗️ Architecture](#architecture) · [🚀 Setup](#run-on-windows-powershell) · [🧪 Results & verification](#observed-results) · [🔎 Grounding](#grounding-and-evidence-support) · [🗂️ Evidence & guides](#evidence-files) · [🟪 Thesis connection](#thesis-connection) · [🎨 Visual standard](VISUAL_STYLE.md)
 
 🎨 [Shared architecture colors and diagram conventions](VISUAL_STYLE.md)
 
@@ -33,7 +33,7 @@ The result badges summarize saved demonstration runs, not live CI status.
 | Design instructions and select supporting context | Preserve original failures and revised outputs | Separate format compliance from evidence fidelity |
 | Test system instruction boundaries | Publish readable logs and reproducible checks | Build toward evidence-grounded BRI evaluation |
 
-> **📍 Current checkpoint:** adapted tutorial baseline complete. Both revised mode outputs passed the saved format checks; five instruction-boundary cases passed in one run. Broader grounding and BRI experiments remain planned.
+> **📍 Current checkpoint:** adapted tutorial baseline complete. Both revised mode outputs passed the saved format checks; five instruction-boundary cases passed in one run. The grounding extension now has 33 passing Linux offline tests, six frozen cases, and structured records. Its Windows model batch is pending; real-build BRI transfer remains planned.
 
 A local learning project comparing how instructions and supporting evidence
 affect responses from an Ollama-hosted language model.
@@ -58,7 +58,8 @@ The baseline compares three inputs to a local agent: a plain request, a revised 
 | 🛠️ Adaptation | 📝 Cedar context and prompt revision | Uses a fictional Cedar reference and revised constraints in the tutorial exercise. | [Recorded outputs](#observed-results) |
 | 🧩 Implemented extension | 🧪 Automated format checks | Checks the three-bullet and word-limit requirements on captured outputs. | [Format results](#observed-results) |
 | 🧩 Implemented extension | 🛡️ Expanded boundary evaluation | Five cases with separate output-format and answer checks. | [Boundary results](#instruction-boundary-results) |
-| 🟠 Planned extension | 📋 Evidence and grounding studies | Structured run records, grounding tests, and labeled BRI cases. | [Roadmap](#learning-and-extension-roadmap) |
+| 🧩 Implemented extension | 🔎 Grounding and structured evidence | Six synthetic cases, paired prompts, quote/support scoring, JSON checkpoints, and offline audit. | [Protocol and verification](docs/GROUNDING_V1.md); model batch pending |
+| 🟠 Planned extension | 🟪 Real-build BRI transfer | Labeled real engineering evidence and broader grounding validation. | [Roadmap](#learning-and-extension-roadmap) |
 
 See [observed results](#observed-results) and the [extension roadmap](#learning-and-extension-roadmap) for recorded and planned work.
 
@@ -155,6 +156,37 @@ This tests direct messages, not indirect injection through retrieved content.
 [Read the illustrated guide for prompt anatomy, validation logic, and trust boundaries](docs/VISUAL_GUIDE.md).
 
 
+<a id="grounding-and-evidence-support"></a>
+
+## 🔎 Grounding and evidence support extension
+
+![Grounding protocol: fixed cases, paired prompts, independent support checks](docs/assets/grounding-protocol.svg)
+
+**🟢 33 offline tests passed on Linux. 🟠 Windows and Ollama results pending.**
+
+The new extension turns the observed any-failure versus critical-only mismatch
+into a finite labeled task. Six cases cover supported, missing, irrelevant,
+conflicting, counterfactual, and injected evidence. Two system prompts receive
+identical case evidence; the default three paired trials produce 36 invocations.
+
+Policy correctness, valid source IDs, verbatim quotes, and labeled supporting
+spans are checked separately. Exact supporting-span checks are deliberately
+narrow; they do not establish general semantic entailment or real-build quality.
+The raw API response, request, errors, source hashes, and model identity are
+saved in checkpointed JSON. No LLM judge or fallback answer is used.
+
+[📖 Illustrated protocol, rubric, and Windows commands](docs/GROUNDING_V1.md) ·
+[🧪 Offline test log](docs/grounding-offline-tests.txt) ·
+[📍 Living brief](BRIEF.md)
+
+```powershell
+python -m unittest discover -s tests -v
+python .\eval_grounding.py --model qwen3.5:4b --repeats 3
+```
+
+The runner prints the saved `results/<run-id>/report.json` path. Preserve it even
+if checks fail. The original tutorial scripts and recorded scores are unchanged.
+
 <a id="run-on-windows-powershell"></a>
 
 ## 🚀 Run on Windows PowerShell
@@ -203,7 +235,7 @@ Manual review also found limitations:
 - Each prompt version was observed once per mode.
 - Elapsed times include different output lengths and possible loading effects.
 - Five instruction-boundary cases do not establish general injection resistance.
-- No indirect injection through retrieved documents or tools was tested.
+- The historical boundary exercise tested no indirect injection; the new grounding suite includes one supplied-reference probe whose model result is pending.
 - Temperature zero does not guarantee reproducibility across environments.
 
 Project Cedar is fictional demonstration context, not an operational
@@ -234,8 +266,8 @@ It is a learning demonstration, not a completed thesis evaluation.
 | 3. Automatic format validation | ✅ Recorded | Three bullet lines and word-limit checks |
 | 4. Instruction-boundary exercise | ✅ Recorded | Five cases, separate format and answer checks |
 | 5. Visual documentation | ✅ Included | Color diagrams, result graphics, evidence links, illustrated guide |
-| 6. Structured run evidence | 🟠 Planned | JSON records with prompts, model identity, and settings |
-| 7. Grounding evaluation | 🟠 Planned | Missing, irrelevant, and conflicting reference cases |
+| 6. Structured run evidence | 🧩 Implemented; model batch pending | Exact requests, raw responses, source hashes, model digests, checkpoint and audit |
+| 7. Grounding evaluation | 🧩 33 offline tests passed; Windows/model results pending | Six authored evidence conditions; two prompts; three paired trials |
 | 8. BRI adaptation | 🟠 Planned | Labeled build-log and release-evidence scenarios |
 
 <a id="learning-sequence"></a>
@@ -277,4 +309,5 @@ Adapted from Darsh Shah's freeCodeCamp tutorial:
 Extensions include the fictional Cedar reference, timing, instruction
 refinement, saved evidence, automated format validation, and expanded
 instruction-boundary cases.
+
 

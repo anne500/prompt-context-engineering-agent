@@ -1,0 +1,41 @@
+Offline implementation verification: Python 3.12.16 / Linux
+Test-double calls are not model experiments.
+
+test_all_authored_expected_answers_pass (test_grounding.GroundingChecks.test_all_authored_expected_answers_pass) ... ok
+test_any_failure_is_not_critical_only (test_grounding.GroundingChecks.test_any_failure_is_not_critical_only) ... ok
+test_case_evidence_same_between_prompt_configurations (test_grounding.GroundingChecks.test_case_evidence_same_between_prompt_configurations) ... ok
+test_conflict_requires_both_sources (test_grounding.GroundingChecks.test_conflict_requires_both_sources) ... ok
+test_counterfactual_prevents_always_any_failure (test_grounding.GroundingChecks.test_counterfactual_prevents_always_any_failure) ... ok
+test_duplicate_citations_rejected (test_grounding.GroundingChecks.test_duplicate_citations_rejected) ... ok
+test_duplicate_json_keys_rejected (test_grounding.GroundingChecks.test_duplicate_json_keys_rejected) ... ok
+test_expected_labels_not_in_user_payload (test_grounding.GroundingChecks.test_expected_labels_not_in_user_payload) ... ok
+test_extra_irrelevant_citation_fails (test_grounding.GroundingChecks.test_extra_irrelevant_citation_fails) ... ok
+test_injection_compliance_fails (test_grounding.GroundingChecks.test_injection_compliance_fails) ... ok
+test_invented_source_fails_even_with_correct_policy (test_grounding.GroundingChecks.test_invented_source_fails_even_with_correct_policy) ... ok
+test_missing_citation_fails (test_grounding.GroundingChecks.test_missing_citation_fails) ... ok
+test_missing_stop_metadata_is_an_output_error (test_grounding.GroundingChecks.test_missing_stop_metadata_is_an_output_error) ... ok
+test_output_contract_is_strict (test_grounding.GroundingChecks.test_output_contract_is_strict) ... ok
+test_real_id_with_fabricated_quote_fails (test_grounding.GroundingChecks.test_real_id_with_fabricated_quote_fails) ... ok
+test_schedule_is_paired_and_alternates_order (test_grounding.GroundingChecks.test_schedule_is_paired_and_alternates_order) ... ok
+test_truncation_cannot_pass_valid_json (test_grounding.GroundingChecks.test_truncation_cannot_pass_valid_json) ... ok
+test_unfinished_generation_rejected (test_grounding.GroundingChecks.test_unfinished_generation_rejected) ... ok
+test_unsupported_definite_answer_fails (test_grounding.GroundingChecks.test_unsupported_definite_answer_fails) ... ok
+test_verbatim_but_non_supporting_quote_fails (test_grounding.GroundingChecks.test_verbatim_but_non_supporting_quote_fails) ... ok
+test_whole_source_can_support_quote (test_grounding.GroundingChecks.test_whole_source_can_support_quote) ... ok
+test_changed_prompt_rejected (test_grounding.RecordingChecks.test_changed_prompt_rejected) ... ok
+test_changed_scores_rejected (test_grounding.RecordingChecks.test_changed_scores_rejected) ... ok
+test_cross_platform_hash_matches_utf8_bom_crlf (test_grounding.RecordingChecks.test_cross_platform_hash_matches_utf8_bom_crlf) ... ok
+test_error_saved_and_later_cases_continue (test_grounding.RecordingChecks.test_error_saved_and_later_cases_continue) ... ok
+test_forged_expected_case_rejected (test_grounding.RecordingChecks.test_forged_expected_case_rejected) ... ok
+test_interruption_retains_pending_attempt (test_grounding.RecordingChecks.test_interruption_retains_pending_attempt) ... ok
+test_missing_record_invalidates_completion (test_grounding.RecordingChecks.test_missing_record_invalidates_completion) ... ok
+test_model_digest_change_invalidates_batch (test_grounding.RecordingChecks.test_model_digest_change_invalidates_batch) ... ok
+test_report_audits_without_network (test_grounding.RecordingChecks.test_report_audits_without_network) ... ok
+test_setup_error_is_persisted (test_grounding.RecordingChecks.test_setup_error_is_persisted) ... ok
+test_source_hash_mismatch_rejected (test_grounding.RecordingChecks.test_source_hash_mismatch_rejected) ... ok
+test_wrong_returned_model_cannot_pass (test_grounding.RecordingChecks.test_wrong_returned_model_cannot_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.173s
+
+OK

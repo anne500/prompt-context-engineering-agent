@@ -155,8 +155,9 @@ attacks. Retrieved-document injection and action authorization are not tested.
 | 🟠 Unsupported specificity | Baseline gives an unsourced numerical cost claim | Manual limitation |
 | 🟠 Overstatement | Prompt-only answer says tests ensure existing features work correctly | Manual limitation |
 
-Do not combine these into an overall accuracy score. No automated grounding
-rubric or labeled factual-quality benchmark is implemented in this project.
+Do not combine these into an overall accuracy score. The separate [Grounding v1 extension](GROUNDING_V1.md) now defines a narrow
+labeled policy-and-support task. Its offline checks are verified; model results
+are pending. It does not retroactively score these historical free-text answers.
 
 ## 🟪 7. Bridge to Build Release and Integration Engineering
 
@@ -168,8 +169,9 @@ rubric or labeled factual-quality benchmark is implemented in this project.
 | Manual fidelity review | Check each diagnosis against source evidence | Human-reviewed expected findings |
 | Direct override probes | Place hostile instructions inside supplied log text | Separate indirect-injection test set |
 
-These are planned adaptations. No build-log experiment or thesis result is
-claimed for this repository.
+The [Grounding v1 extension](GROUNDING_V1.md) implements synthetic missing,
+conflicting, counterfactual, and injected-source cases with structured records.
+Its model batch is pending. Real build-log transfer and thesis results are not claimed.
 
 ## 🗂️ 8. Inspect the evidence
 
@@ -184,3 +186,4 @@ claimed for this repository.
 
 🟦 Learn the mechanism. 🟩 Preserve what ran. 🟪 Define the research measure.
 🟠 Keep untested extensions visibly marked as planned.
+

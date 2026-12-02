@@ -1,7 +1,11 @@
-﻿.venv/
+.venv/
 __pycache__/
 *.py[cod]
 *.bak
 .env
 .env.*
 !.env.example
+
+# Run records remain local until deliberately reviewed and shared.
+results/
+
